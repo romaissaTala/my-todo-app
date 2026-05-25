@@ -7,7 +7,7 @@ export async function GET() {
   try {
     await connectDB();
 
-    console.log("🔵 Running Todo.find() query"); // 👈 ADD THIS
+    console.log("🔵 Running Todo.find() query updating"); // 👈 ADD THIS
 
     const todos = await Todo.find({}).sort({ createdAt: -1 });
 
