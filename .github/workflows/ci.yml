@@ -1,0 +1,40 @@
+name: CI - Lint & Build
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Get your code
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      # Setup Node
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      
+      # Install dependencies
+      - name: Install dependencies
+        run: npm ci
+      
+      # Check code style (ESLint + Prettier)
+      - name: Check code style
+        run: |
+          npm run format:check || echo "Run: npm run format"
+          npm run lint || echo "Run: npm run lint:fix"
+      
+      # Test if Docker builds (using your Dockerfile)
+      - name: Test Docker build
+        run: docker build -t my-todo-app-test .
+      
+      # Clean up
+      - name: Remove test image
+        run: docker rmi my-todo-app-test

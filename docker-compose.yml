@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # MongoDB Database Service
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"  # Expose to host (optional, for debugging)
+    volumes:
+      - mongodb_data:/data/db  # Persist data
+    networks:
+      - todo-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Your Todo App Service (Frontend + Backend)
+  my-todo-app:
+    build: .
+    container_name: my-todo-app
+    restart: unless-stopped
+    ports:
+      - "8080:3000"  # Map host 8080 to container 3000
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/todoapp
+    depends_on:
+      mongodb:
+        condition: service_healthy  # Wait for MongoDB to be ready
+    networks:
+      - todo-network
+    volumes:
+      # Optional: Mount for hot-reload in development
+      - ./app:/app/app
+      - ./lib:/app/lib
+      - ./models:/app/models
+
+# Named volumes for data persistence
+volumes:
+  mongodb_data:
+    driver: local
+
+# Custom network for container communication
+networks:
+  todo-network:
+    driver: bridge

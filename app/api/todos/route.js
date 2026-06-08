@@ -7,15 +7,15 @@ export async function GET() {
   try {
     await connectDB();
 
-    console.log("🔵 Running Todo.find() query updating"); // 👈 ADD THIS
+    console.log('🔵 Running Todo.find() query updating'); // 👈 ADD THIS
 
     const todos = await Todo.find({}).sort({ createdAt: -1 });
 
-    console.log("🟢 Todos fetched:", todos.length); // 👈 ADD THIS
+    console.log('🟢 Todos fetched:', todos.length); // 👈 ADD THIS
 
     return Response.json(todos);
   } catch (error) {
-    console.error("❌ GET TODOS ERROR:", error);
+    console.error('❌ GET TODOS ERROR:', error);
     return Response.json({ error: 'Failed to fetch todos' }, { status: 500 });
   }
 }

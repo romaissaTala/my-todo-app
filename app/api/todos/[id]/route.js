@@ -12,16 +12,16 @@ export async function PATCH(request, context) {
     const todo = await Todo.findByIdAndUpdate(
       params.id,
       { done: body.done },
-      { returnDocument: "after" } // ✅ fix warning
+      { returnDocument: 'after' } // ✅ fix warning
     );
 
     if (!todo) {
-      return Response.json({ error: "Not found" }, { status: 404 });
+      return Response.json({ error: 'Not found' }, { status: 404 });
     }
 
     return Response.json(todo);
   } catch (error) {
-    console.error("PATCH ERROR:", error); // 👈 ADD THIS
+    console.error('PATCH ERROR:', error); // 👈 ADD THIS
     return Response.json({ error: error.message }, { status: 400 });
   }
 }
